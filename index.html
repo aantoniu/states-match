@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State Match • US Geography Quiz</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/states.js"></script>
+<script defer src="quiz.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#173b47" stroke-width="2.4" stroke-linejoin="round"><path fill="#86dbb8" d="M3 12l13-5 15 5 13-5v32l-13 5-15-5-13 5Z"/><path fill="#51b6aa" d="M16 7v32l15 5V12Z"/><path fill="#ffbe53" d="M36 13c0 8-11 18-11 18S14 21 14 13a11 11 0 1 1 22 0Z"/><circle cx="25" cy="13" r="4" fill="white"/></g></svg>State Match</div>
+<nav aria-label="Quiz mode"><button id="find" aria-pressed="true"><i data-icon="pin"></i>Find the State</button><button id="name" aria-pressed="false"><i data-icon="list"></i>Name the State</button></nav>
+<div class="actions"><button id="restart" aria-label="Restart" title="Restart in a shuffled order"><i data-icon="restart"></i><span>Restart</span></button><button id="shuffle" aria-label="Shuffle" title="Start a shuffled round"><i data-icon="shuffle"></i><span>Shuffle</span></button><button id="help" aria-label="How to play" title="How to play"><i data-icon="help"></i></button></div>
+</header>
+<main>
+<section class="quiz">
+<div class="prompt" aria-live="polite"><span class="badge"><i data-icon="pin"></i></span><div><div id="instruction">Find this state</div><h1></h1>
+<div id="tries" hidden><strong id="tries-count"></strong> <span id="tries-label"></span></div></div></div>
+<div class="progress"><div aria-live="polite"><span id="question-label">Question</span> <strong id="number"></strong><span id="total"></span><small id="skipped-count"></small></div><progress value="0" max="50" aria-label="Quiz progress"></progress>
+<div id="difficulty" role="group" aria-label="Find the State difficulty">
+<button id="easy" aria-pressed="true" title="Keep results on the map">Easy</button>
+<button id="hard" aria-pressed="false" title="Hide results on the map">Hard</button>
+</div></div>
+<div class="scores"><div><i data-icon="check"></i><b id="right">0</b> Correct</div><div><i data-icon="x"></i><b id="wrong">0</b> Incorrect</div></div>
+<button id="skip">Skip <i data-icon="skip"></i></button>
+</section>
+<div class="board">
+<svg id="map" viewBox="-48 -25 1090 665" aria-label="United States map">
+<g id="land"><g id="state-outline" aria-hidden="true"></g></g>
+</svg>
+<svg class="plane" viewBox="0 0 200 130" aria-hidden="true"><path d="M-5 104C46 130 116 60 77 55C42 51 75 119 142 40" stroke="#76b8c8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 7" fill="none"/><g stroke="#5199ac" stroke-width="2" stroke-linejoin="round"><path fill="#fff" d="M127 25L187 8 160 64 151 40Z"/><path fill="#a8dbe6" d="M151 40L187 8 144 35 142 51Z"/></g></svg>
+<svg class="compass" viewBox="-51 -68 102 120" aria-hidden="true"><text y="-49" text-anchor="middle">N</text><circle r="38" stroke="currentColor" stroke-width="1.5" fill="none"/><circle r="33" fill="none" stroke="currentColor" stroke-dasharray="1 5.91" stroke-width="3"/><path fill="currentColor" d="M0-44L8-8 44 0 8 8 0 44-8 8-44 0-8-8Z"/><path fill="white" d="M0-36V0L6-7ZM36 0H0L7 6ZM0 36V0L-6 7ZM-36 0H0L-7-6Z"/></svg>
+<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" aria-label="Reset map"><i data-icon="fit"></i></button></div>
+</div>
+<div id="choices" hidden></div>
+</main>
+<dialog><h2></h2><div id="description"></div><button id="retry" hidden>Retry Missed States</button><div class="buttons"><button id="cancel">Cancel</button><button id="confirm"></button></div></dialog>
+</body></html>
